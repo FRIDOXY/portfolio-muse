@@ -24,6 +24,24 @@
     </section>
 
     <section>
+      <p class="sous-titre">09/12/2026</p>
+      <h2>Apereo CAS : quand une IA open source apprend à pirater un SSO</h2>
+      <p>Entre le 4 et le 9 octobre 2026, un même opérateur non attribué a compromis trois organisations qui utilisent Apereo CAS, un serveur d'authentification unique (SSO) open source. Chaque intrusion a été rapide : environ 3 heures, 69 minutes et 74 minutes.</p>
+      <p>Le point d'entrée probable est une injection SpEL (Spring Expression Language) non authentifiée. SpEL permet d'évaluer des expressions dans une application Java Spring ; si une entrée utilisateur atteint l'évaluateur sans contrôle, l'attaquant peut exécuter du code côté serveur. Aucune CVE n'a été attribuée à cette faille : un simple balayage de CVE ne l'aurait donc pas détectée.</p>
+      <p>Une fois à l'intérieur, l'attaquant a volé les secrets d'identité :</p>
+      <ul class="liste-simple">
+        <li>Environ 9 000 graines MFA, qui permettent de générer les codes à usage unique des utilisateurs</li>
+        <li>Des clés de signature SAML/OAuth, qui permettent de forger des jetons d'authentification</li>
+        <li>Des keytabs Kerberos, qui permettent de s'authentifier comme un service</li>
+      </ul>
+      <p>Après la compromission d'un serveur d'identité, l'attaquant peut donc se faire passer pour presque n'importe qui. La remédiation ne se limite pas à corriger la faille : il faut révoquer et faire tourner (régénérer) tous les secrets volés.</p>
+      <p><strong>Pourquoi c'est important :</strong> c'est un cas concret d'IA utilisée pour automatiser une cyberattaque, avec un apprentissage à partir des attaques précédentes — l'outil s'améliore d'une intrusion à l'autre. Il montre aussi une limite des méthodes classiques de détection : sans CVE, la veille par CVE seule est aveugle.</p>
+      <p><strong>À nuancer :</strong> l'exploitation initiale n'a pas été observée directement ; l'injection SpEL est l'hypothèse la plus probable. L'attribution à un modèle de langage open source personnalisé (de la famille GLM), avec un humain dans la boucle entre les phases, repose sur le comportement observé, avec une confiance modérée selon CrowdStrike. La piste d'un opérateur turcophone n'est pas confirmée.</p>
+      <p>Sources : CyberScoop, 7 décembre 2026 ; <a href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159">The Register, 7 décembre 2026</a> ; <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-llm-assisted-apereo-cas-sso-compromise-202/">Cloud Security Alliance</a>.</p>
+      <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536456925413138435/" target="_blank" rel="noopener noreferrer" class="linkedin-link"><i class="fa-brands fa-linkedin"></i> Liker cet article sur LinkedIn</a></p>
+    </section>
+
+    <section>
       <p class="sous-titre">07/12/2026</p>
       <h2>L'évolution des failles de sécurité grâce à l'IA</h2>
       <p>Les nouvelles technologies, notamment l'intelligence artificielle, influencent fortement l'évolution des failles de sécurité informatique.</p>
