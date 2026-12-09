@@ -1,0 +1,117 @@
+/* Light mode and dark mode styles récupérés sur https://freefrontend.com/*/
+
+:root {
+  color-scheme: light;
+  --page-bg: #fff;
+  --surface-bg: #f7f8f7;
+  --body-text: #30343b;
+  --heading-text: #282d32;
+  --muted-text: #626b71;
+  --secondary-text: #64766e;
+  --nav-link: #555d64;
+  --nav-active: #33483f;
+  --nav-active-border: #80958a;
+  --link-color: #526b63;
+  --link-hover: #33483f;
+  --button-text: #40574e;
+  --button-hover-bg: #f3f6f4;
+  --border-color: #e8e9e7;
+  --timeline-color: #dfe5e1;
+  --chip-bg: #fbfcfb;
+  --chip-text: #4c5c54;
+  --footer-text: #747b80;
+  --shadow-color: rgba(36, 48, 40, .08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #171a1d;
+  --surface-bg: #202427;
+  --body-text: #e1e3df;
+  --heading-text: #f0f1ed;
+  --muted-text: #b7bcb8;
+  --secondary-text: #b0c3b8;
+  --nav-link: #c3c9c5;
+  --nav-active: #e0ebe4;
+  --nav-active-border: #9cb5a5;
+  --link-color: #b5d0bf;
+  --link-hover: #d9e8df;
+  --button-text: #c7dccf;
+  --button-hover-bg: #29312d;
+  --border-color: #343a37;
+  --timeline-color: #46524b;
+  --chip-bg: #242a27;
+  --chip-text: #d0dbd3;
+  --footer-text: #a2aaa5;
+  --shadow-color: rgba(0, 0, 0, .25);
+}
+
+body,
+.navigation ul a,
+.logo,
+h1,
+h2,
+h3,
+a,
+.competences li,
+.cv-cadre,
+.experience p,
+.formation p,
+.projet p,
+footer {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.navigation ul a::after {
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.theme-control {
+  display: inline-flex;
+  padding: 3px;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-bg);
+}
+
+.theme-control button {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: .76rem;
+}
+
+.theme-control button[aria-pressed="true"] {
+  background: var(--page-bg);
+  color: var(--heading-text);
+  box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.theme-control button:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .navigation ul a,
+  .logo,
+  h1,
+  h2,
+  h3,
+  a,
+  .competences li,
+  .cv-cadre,
+  .experience p,
+  .formation p,
+  .projet p,
+  footer {
+    transition: none;
+  }
+}
